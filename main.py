@@ -423,8 +423,11 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.png"), "wb") as f:
         f.write(png)
-    with open(os.path.join(here, "entry.png"), "wb") as f:
-        f.write(png)
+    try:  # best-effort local copy; /output stays the authoritative write
+        with open(os.path.join(here, "entry.png"), "wb") as f:
+            f.write(png)
+    except OSError:
+        pass
     print("wrote entry.png: %dx%d, %d bytes" % (W, H, len(png)))
 
 
